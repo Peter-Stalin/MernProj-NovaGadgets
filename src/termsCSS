@@ -1,0 +1,64 @@
+/* Terms.css */
+
+body {
+  background-image: url('./images/TC2.jpg');
+  background-size: cover;
+  background-position: center;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+.terms-page {
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.terms-container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.terms-title {
+  text-align: center;
+  font-size: 2rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.terms-section {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  background-color: #f9f9f9;
+}
+
+.terms-subtitle {
+  font-size: 1.5rem;
+  color: #2980b9;
+  margin-bottom: 10px;
+}
+
+.terms-text {
+  line-height: 1.6;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.terms-subtitle i {
+  margin-right: 5px;
+}
+
+@media (max-width: 600px) {
+  .terms-title {
+    font-size: 1.5rem;
+  }
+
+  .terms-subtitle {
+    font-size: 1.25rem;
+  }
+}

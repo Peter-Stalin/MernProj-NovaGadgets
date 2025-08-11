@@ -1,0 +1,212 @@
+/* Manager.css */
+
+.team-section {
+    background: linear-gradient(to right, #fdfbfb, #ebedee);
+    padding: 80px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+    animation: fadeSlideUp 1.2s ease;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    color: #2c3e50;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.section-heading::after {
+    content: '';
+    width: 80px;
+    height: 5px;
+    background: #0d6efd;
+    border-radius: 3px;
+    display: block;
+    margin: 16px auto 0;
+    animation: glowBar 2s infinite alternate ease-in-out;
+}
+
+@keyframes glowBar {
+    0% {
+        box-shadow: 0 0 10px #0d6efd;
+    }
+    100% {
+        box-shadow: 0 0 20px #0d6efd;
+    }
+}
+
+/* Card Layout */
+.team-card {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    transition: all 0.4s ease;
+    transform-origin: center;
+}
+
+.team-card.flex-row-reverse {
+    flex-direction: row-reverse;
+}
+
+.team-card:hover {
+    transform: scale(1.02) translateY(-10px);
+    box-shadow: 0 14px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Team Image */
+.team-img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease-in-out;
+    animation: pulseFade 2s infinite ease-in-out;
+}
+
+@keyframes pulseFade {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+/* Text Styling */
+.team-name {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #1f2937;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.team-title {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: #6c757d;
+    margin-bottom: 1rem;
+}
+
+.team-bio {
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: #495057;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .team-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px;
+    }
+
+    .team-img {
+        width: 240px;
+        height: 240px;
+        margin-bottom: 25px;
+    }
+
+    .team-name {
+        font-size: 2rem;
+    }
+
+    .team-title {
+        font-size: 1.2rem;
+    }
+
+    .team-bio {
+        font-size: 1.05rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .team-img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .team-name {
+        font-size: 1.8rem;
+    }
+
+    .team-title {
+        font-size: 1.1rem;
+    }
+
+    .team-bio {
+        font-size: 1rem;
+    }
+
+    .team-card {
+        border-radius: 16px;
+        gap: 25px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+}
+
+
+
+/* Default layout for larger screens */
+.team-card {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card.flex-row-reverse {
+    flex-direction: row-reverse;
+}
+
+/* Mobile View (uniform layout for all cards) */
+@media (max-width: 768px) {
+    .team-card,
+    .team-card.flex-row-reverse {
+        flex-direction: column !important; /* Ensure all cards are the same */
+        text-align: center;
+        padding: 30px 20px;
+        gap: 20px;
+    }
+
+    .team-img {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 20px;
+    }
+
+    .team-name,
+    .team-title,
+    .team-bio {
+        margin-left: auto;
+        margin-right: auto;
+    }
+}

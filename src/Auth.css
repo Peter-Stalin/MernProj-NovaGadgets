@@ -1,0 +1,364 @@
+/* ===== AUTHENTICATION GLOBAL STYLES ===== */
+/* Base Container Styles */
+.auth-page-container,
+.login-page-container,
+.register-page-container,
+.reset-page-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background-color: #f8f9fa;
+}
+
+/* Card Styles */
+.auth-card-wrapper,
+.login-card-wrapper,
+.register-card-wrapper,
+.reset-card-wrapper {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.auth-card,
+.login-card,
+.register-card,
+.reset-card {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 2rem;
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header Styles */
+.auth-card-header,
+.login-card-header,
+.register-card-header,
+.reset-card-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.auth-title,
+.login-title,
+.register-title,
+.reset-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.25rem;
+}
+
+.auth-subtitle,
+.login-subtitle,
+.register-subtitle,
+.reset-subtitle {
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+/* Form Styles */
+.auth-form,
+.login-form,
+.register-form,
+.reset-form {
+  margin-top: 1.25rem;
+}
+
+/* Input Groups */
+.auth-input-group,
+.login-input-group,
+.register-input-group,
+.reset-input-group {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+/* Input Fields */
+.auth-input-field,
+.login-input-field,
+.register-input-field,
+.reset-input-field,
+.register-textarea-field {
+  width: 100%;
+  padding: 0.875rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  background-color: white;
+  color: #2d3748;
+}
+
+.register-textarea-field {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.auth-input-field:focus,
+.login-input-field:focus,
+.register-input-field:focus,
+.reset-input-field:focus,
+.register-textarea-field:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.15);
+}
+
+/* Input Labels */
+.auth-input-label,
+.login-input-label,
+.register-input-label,
+.reset-input-label {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  color: #718096;
+  font-size: 0.95rem;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  background: white;
+  padding: 0 0.25rem;
+}
+
+.auth-input-field:focus + .auth-input-label,
+.auth-input-field:not(:placeholder-shown) + .auth-input-label,
+.login-input-field:focus + .login-input-label,
+.login-input-field:not(:placeholder-shown) + .login-input-label,
+.register-input-field:focus + .register-input-label,
+.register-input-field:not(:placeholder-shown) + .register-input-label,
+.reset-input-field:focus + .reset-input-label,
+.reset-input-field:not(:placeholder-shown) + .reset-input-label,
+.register-textarea-field:focus + .register-input-label,
+.register-textarea-field:not(:placeholder-shown) + .register-input-label {
+  transform: translateY(-1.5rem) scale(0.85);
+  color: #667eea;
+}
+
+/* Button Styles */
+.auth-submit-button,
+.login-submit-button,
+.register-submit-button,
+.reset-submit-button {
+  width: 100%;
+  padding: 0.875rem;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.auth-submit-button:hover,
+.login-submit-button:hover,
+.register-submit-button:hover,
+.reset-submit-button:hover {
+  background-color: #4338ca;
+  transform: translateY(-2px);
+}
+
+.auth-submit-button:active,
+.login-submit-button:active,
+.register-submit-button:active,
+.reset-submit-button:active {
+  transform: translateY(0);
+}
+
+/* Button Click Effect */
+.auth-submit-button::after,
+.login-submit-button::after,
+.register-submit-button::after,
+.reset-submit-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1, 1) translate(-50%);
+}
+
+.auth-submit-button:active::after,
+.login-submit-button:active::after,
+.register-submit-button:active::after,
+.reset-submit-button:active::after {
+  animation: ripple 0.4s ease-out;
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+/* Loading Spinner */
+.auth-button-spinner,
+.login-button-spinner,
+.register-button-spinner,
+.reset-button-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 0.8s linear infinite;
+  margin-left: 0.5rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Message Styles */
+.auth-error-message,
+.login-error-message,
+.register-error-message,
+.reset-error-message,
+.auth-success-message,
+.reset-success-message {
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.auth-error-message,
+.login-error-message,
+.register-error-message,
+.reset-error-message {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.auth-success-message,
+.reset-success-message {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+/* Footer Links */
+.auth-footer-links,
+.login-footer-links,
+.register-footer-links,
+.reset-footer-links {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.auth-footer-link,
+.login-footer-link,
+.register-footer-link,
+.reset-footer-link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.auth-footer-link:hover,
+.login-footer-link:hover,
+.register-footer-link:hover,
+.reset-footer-link:hover {
+  color: #3730a3;
+  text-decoration: underline;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 480px) {
+  .auth-card,
+  .login-card,
+  .register-card,
+  .reset-card {
+    padding: 1.5rem;
+  }
+  
+  .auth-title,
+  .login-title,
+  .register-title,
+  .reset-title {
+    font-size: 1.35rem;
+  }
+}
+
+
+
+
+/* needed......................................... */
+/* Password Toggle Button */
+.auth-password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #718096;
+  padding: 0.25rem;
+  font-size: 1.1rem;
+}
+
+.auth-password-toggle:hover {
+  color: #4f46e5;
+}
+
+.auth-password-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Input Error State */
+.auth-input-group--error {
+  animation: shake 0.5s ease;
+}
+
+.auth-input-group--error .auth-input-field,
+.auth-input-group--error .auth-input-field:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+}
+
+.auth-input-group--error .auth-input-label {
+  color: #dc2626;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}

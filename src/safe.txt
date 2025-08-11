@@ -1,0 +1,77 @@
+
+
+
+// corecting.................................
+const express = require('express');
+const Cart = require('../models/Cart');
+const router = express.Router();
+
+// GET - Get the first cart (or create if none exists)
+router.get('/', async (req, res) => {
+  try {
+    let cart = await Cart.findOne();
+    if (!cart) {
+      cart = await Cart.create({ items: [] });
+    }
+    res.json(cart);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POST - Update cart items
+router.post('/', async (req, res) => {
+  try {
+    let cart = await Cart.findOne();
+    if (!cart) {
+      cart = await Cart.create({ items: req.body.items });
+    } else {
+      cart.items = req.body.items;
+      cart.updatedAt = new Date();
+      await cart.save();
+    }
+    res.json(cart);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+// DELETE - Clear all items from cart
+router.delete('/', async (req, res) => {
+  try {
+    let cart = await Cart.findOne();
+    if (cart) {
+      cart.items = [];
+      await cart.save();
+    }
+    res.json({ message: 'Cart cleared' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+module.exports = router;
+
+
+
+
+// const mongoose = require('mongoose');
+
+// const cartItemSchema = new mongoose.Schema({
+//   productId: { type: String, required: true },
+//   name: { type: String, required: true },
+//   price: { type: Number, required: true },
+//   quantity: { type: Number, default: 1 },
+//   image: { type: String },
+//   description: { type: String }
+// }, { _id: false });
+
+// const cartSchema = new mongoose.Schema({
+//   items: [cartItemSchema],
+//   createdAt: { type: Date, default: Date.now },
+//   updatedAt: { type: Date, default: Date.now }
+// });
+
+// module.exports = mongoose.model('Cart', cartSchema);
+
+
