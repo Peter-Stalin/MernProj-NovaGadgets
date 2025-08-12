@@ -119,64 +119,13 @@ function Achievements() {
     );
 }
 
-// function Manager(){
-//     return(
-//         <><h1>Meet the Minds Behind NovaGadget</h1>
-//         <div className="container">
-//             <div className="row">
-//                 <div className="col-md-4">
-//                         <img src={CEO} alt="" />
-//                 </div>
-//                 <div className="col-md-8">
-//                         {/* I am CEO.. Peter .., from Pollachi.., 2024 passed out B.E - In CSE Managing NovaGadget */}
-//                 </div>
-//             </div>
 
-//             <div className="row">
-//                 <div className="col-md-4">
-
-//                 </div>
-//                 <div className="col-md-8">
-//                         <img src={manager2} alt="operation and logistic manager" />
-//                 </div>
-//             </div>
-
-//             <div className="row">
-//                 <div className="col-md-4">
-//                         <img src={manager1} alt="customer care manager" />
-//                 </div>
-//                 <div className="col-md-8">
-
-//                 </div>
-//             </div>
-
-//             <div className="row">
-//                 <div className="col-md-4">
-                        
-//                 </div>
-//                 <div className="col-md-8">
-//                      <img src={managerL1} alt="Accountant mrs.Sita" />
-//                 </div>
-//             </div>
-
-//             <div className="row">
-//                 <div className="col-md-4">
-//                         <img src={manager3} alt="Product vendor and delivery Manager" />
-//                 </div>
-//                 <div className="col-md-8">
-
-//                 </div>
-//             </div>
-//         </div>
-//         </>
-//     )
-// }
 
 
 export default function AboutUs(){
     return(
         <>
-        {/* <Navigation/> */}
+        
         <AbtMV/>
         <Achievements/>
         <Manager/>
