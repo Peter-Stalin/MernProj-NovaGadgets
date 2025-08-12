@@ -28,13 +28,9 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    // TEMPORARY SOLUTION (uncomment if needed):
-    // "build": "CI=false react-scripts build",
-    // PREFERRED SOLUTION:
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    // Optional alternative for CI:
     "build:ci": "CI=false react-scripts build"
   },
   "eslintConfig": {
